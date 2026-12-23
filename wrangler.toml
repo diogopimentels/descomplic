@@ -1,0 +1,23 @@
+name = "descomplic-acesso"
+main = "src/worker.js"
+compatibility_date = "2026-12-22"
+routes = [{ pattern = "app.nellypimentel.com.br", custom_domain = true }]
+
+# Plano grátis da Cloudflare: Workers Free + D1 Free. Nada aqui contrata plano pago.
+# O database_id é preenchido depois de criar o banco D1 na conta dela (ver README).
+
+[[d1_databases]]
+binding = "DB"
+database_name = "descomplic"
+database_id = "8cab4916-260d-469d-a9bc-9def409b452c"
+migrations_dir = "migrations"
+
+[vars]
+APP_URL = "https://app.nellypimentel.com.br"
+EMAIL_FROM = "Descomplic <acesso@descomplic.nellypimentel.com.br>"
+# KIWIFY_PRODUCT_ID entra aqui depois do primeiro Testar Webhook, se quiser
+# travar o recebimento só no produto Descomplic seus stories.
+
+# Segredos, nunca neste arquivo. Configurar com `wrangler secret put`:
+# KIWIFY_WEBHOOK_TOKEN, RESEND_API_KEY, WHATSAPP_URL
+

@@ -1,0 +1,4 @@
+# Copiar para .dev.vars só para teste local. Nunca commitar segredo de verdade.
+KIWIFY_WEBHOOK_TOKEN=
+RESEND_API_KEY=
+WHATSAPP_URL=
